@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+}
+
+a {
+  color: $color-primary;
+}
+
+button,
+input,
+textarea,
+select {
+  border-radius: $radius-sm;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  border: 1px solid $color-border;
+  color: $color-text;
+}
