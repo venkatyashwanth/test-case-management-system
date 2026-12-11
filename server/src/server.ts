@@ -1,8 +1,19 @@
-import "dotenv/config";
 import app from "./app.js";
+import { env } from "./config/env.js";
+import { verifyDatabaseConnection } from "./config/database.js";
 
-const PORT = Number(process.env.PORT) || 5000;
+const startServer = async (): Promise<void> => {
+  try {
+    await verifyDatabaseConnection();
+    console.log("MySQL database connection established successfully.");
 
-app.listen(PORT, () => {
-  console.log(`TCMS Backend running on port ${PORT}`);
-});
+    app.listen(env.port, () => {
+      console.log(`TCMS Backend running on port ${env.port}`);
+    });
+  } catch (error) {
+    console.error("Failed to start the backend:", error);
+    process.exit(1);
+  }
+};
+
+void startServer();
