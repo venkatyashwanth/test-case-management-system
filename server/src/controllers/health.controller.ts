@@ -1,8 +1,10 @@
 import type { Request, Response } from "express";
+import { sendSuccess } from "../utils/apiResponse.js";
 
 export const getHealth = (_req: Request, res: Response): void => {
-  res.status(200).json({
-    status: "success",
-    message: "TCMS Backend is running successfully!"
-  });
+  sendSuccess(
+    res,
+    "TCMS Backend is running successfully!",
+    { status: "healthy" },
+  );
 };
